@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atomic Music — Free, Ad-Free Music Streaming for Android</title>
+  <meta name="description" content="Atomic Music is a free, open-source YouTube Music client for Android with ad-free playback, synced word-by-word lyrics, offline downloads, Smart Crossmix, Audio Lab DSP, and Material You theming." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Reveal Navbar -->
+  <nav id="sticky-nav" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <img src="assets/icon.png" alt="Atomic Music" class="nav-logo" />
+        <span class="display-font nav-title">Atomic Music</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#updates" class="nav-link">Updates</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="https://github.com/dhairyakumar401-arch/Atomic-Music/releases/latest/download/AtomicMusic.apk" class="btn btn-primary btn-sm js-apk-download">Download APK</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-icon-wrap">
+        <img src="assets/icon.png" alt="Atomic Music App Icon" class="hero-icon" />
+      </div>
+
+      <h1 class="hero-heading">
+        <span class="display-xl">Music that moves you.</span>
+        <span class="display-lg hero-sub-headline">No ads. No limits.</span>
+      </h1>
+
+      <p class="hero-subtitle body-md">
+        Atomic Music is a free music streaming app for Android with ad-free playback, synced word-by-word lyrics, offline downloads, Smart Crossmix, and an intuitive Material You &amp; Liquid Glass experience.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="https://github.com/dhairyakumar401-arch/Atomic-Music/releases/latest/download/AtomicMusic.apk" class="btn btn-primary js-apk-download" id="download-apk-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download APK
+        </a>
+        <a href="#updates" class="btn btn-secondary">
+          Explore Latest Updates
+        </a>
+      </div>
+
+      <p class="hero-meta" id="hero-version-meta">
+        v1.4.11 Universal Build &bull; Android 8.0+ &bull; By Dhairya Kumar
+      </p>
+    </div>
+  </header>
+
+  <!-- Stats / Social Proof Band -->
+  <section class="ticker" aria-label="Highlights">
+    <div class="container ticker-inner">
+      <div class="ticker-item">
+        <span class="ticker-emoji" aria-hidden="true">&#9889;</span>
+        <span><strong>v1.4.11+</strong> Latest Engine &amp; Updates</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-emoji" aria-hidden="true">&#127912;</span>
+        <span><strong>Material You</strong> &amp; Liquid Glass UI</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-emoji" aria-hidden="true">&#128275;</span>
+        <span><strong>100% Ad-Free</strong> &bull; By Dhairya Kumar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Showcase Carousel -->
+  <section class="screenshots" id="showcase">
+    <div class="container section-header">
+      <p class="caption-uppercase">SEE IT IN ACTION</p>
+      <h2 class="display-md">Built for the way you listen</h2>
+    </div>
+
+    <div class="marquee-viewport">
+      <div class="marquee-track">
+        <!-- Set 1 -->
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="assets/screenshots/home.png" alt="Atomic Music Home Screen" loading="lazy" />
+          </div>
+          <span class="phone-caption">Home</span>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="assets/screenshots/search.png" alt="Atomic Music Search Screen" loading="lazy" />
+          </div>
+          <span class="phone-caption">Search</span>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="assets/screenshots/now-playing.png" alt="Atomic Music Material You Now Playing" loading="lazy" />
+          </div>
+          <span class="phone-caption">Now Playing</span>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="assets/screenshots/apple-style.png" alt="Atomic Music Apple Style Player" loading="lazy" />
+          </div>
+          <span class="phone-caption">Apple Style</span>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="assets/screenshots/lyrics.png" alt="Atomic Music Synced Lyrics" loading="lazy" />
+          </div>
+          <span class="phone-caption">Lyrics</span>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="assets/screenshots/library.png" alt="Atomic Music Library" loading="lazy" />
+          </div>
+          <span class="phone-caption">Library</span>
+        </div>
+
+        <!-- Set 2 (duplicate for seamless infinite marquee) -->
+        <div class="phone-card" aria-hidden="true">
+          <div class="phone-frame">
+            <img src="assets/screenshots/home.png" alt="" loading="lazy" />
+          </div>
+          <span class="phone-caption">Home</span>
+        </div>
+        <div class="phone-card" aria-hidden="true">
+          <div class="phone-frame">
+            <img src="assets/screenshots/search.png" alt="" loading="lazy" />
+          </div>
+          <span class="phone-caption">Search</span>
+        </div>
+        <div class="phone-card" aria-hidden="true">
+          <div class="phone-frame">
+            <img src="assets/screenshots/now-playing.png" alt="" loading="lazy" />
+          </div>
+          <span class="phone-caption">Now Playing</span>
+        </div>
+        <div class="phone-card" aria-hidden="true">
+          <div class="phone-frame">
+            <img src="assets/screenshots/apple-style.png" alt="" loading="lazy" />
+          </div>
+          <span class="phone-caption">Apple Style</span>
+        </div>
+        <div class="phone-card" aria-hidden="true">
+          <div class="phone-frame">
+            <img src="assets/screenshots/lyrics.png" alt="" loading="lazy" />
+          </div>
+          <span class="phone-caption">Lyrics</span>
+        </div>
+        <div class="phone-card" aria-hidden="true">
+          <div class="phone-frame">
+            <img src="assets/screenshots/library.png" alt="" loading="lazy" />
+          </div>
+          <span class="phone-caption">Library</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Features Section -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="features-box">
+        <div class="section-header">
+          <p class="caption-uppercase">WHY ATOMIC MUSIC</p>
+          <h2 class="display-md">Everything you need, nothing you don't</h2>
+          <p class="body-md section-subtitle">Eight reasons listeners choose Atomic Music over every other Android music player.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Card 1: Offline Playback (col-span-2) -->
+          <article class="bento-card bento-violet span-2 row-layout reveal">
+            <div class="bento-icon-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Offline Playback &amp; Auto Cache</h3>
+              <p class="body-sm">Save tracks, albums, and playlists for offline listening — plus smart automatic caching for songs you replay most often.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Synced Lyrics (1 col) -->
+          <article class="bento-card bento-pink col-layout reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Synced Lyrics</h3>
+              <p class="body-sm">BitChord &amp; BetterLyrics word-by-word timing, AI translation, and custom shareable lyric cards.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Zero Ads, Forever (1 col) -->
+          <article class="bento-card bento-sky col-layout reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Zero Ads, Forever</h3>
+              <p class="body-sm">Uninterrupted background playback, screen-off track controls, and SponsorBlock skipping with zero ads.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Smart Crossmix & Queue (1 col) -->
+          <article class="bento-card bento-peach col-layout reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/>
+                <line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/>
+                <line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Smart Crossmix</h3>
+              <p class="body-sm">Beat-aware crossfade transitions, optional smooth skip fading, and an offline Local Taste Engine.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Open Source (1 col) -->
+          <article class="bento-card bento-ochre col-layout reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Studio-Grade Engine</h3>
+              <p class="body-sm">Clean, transparent, and crafted by Dhairya Kumar for fast, battery-friendly, distraction-free music listening.</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Listen Together (col-span-2) -->
+          <article class="bento-card bento-mint span-2 row-layout reveal">
+            <div class="bento-icon-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Listen Together &amp; Connect</h3>
+              <p class="body-sm">Sync real-time listening rooms with friends, import Spotify playlists seamlessly, and pair over Wi-Fi with Desktop Connect.</p>
+            </div>
+          </article>
+
+          <!-- Card 7: Podcast Support (1 col) -->
+          <article class="bento-card bento-rose col-layout reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Podcasts &amp; Music Flow</h3>
+              <p class="body-sm">Dedicated Podcast tab with Material You Expressive loaders plus full-screen vertical Music Flow discovery reels.</p>
+            </div>
+          </article>
+
+          <!-- Card 8: Audio Lab & Data Saver (col-span-3) -->
+          <article class="bento-card bento-blue span-3 row-layout reveal">
+            <div class="bento-icon-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"/>
+                <line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/>
+                <line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/>
+                <line x1="9" y1="8" x2="15" y2="8"/>
+                <line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+            </div>
+            <div class="bento-copy">
+              <h3 class="title-md">Audio Lab DSP, Lossless &amp; Data Saver Mode</h3>
+              <p class="body-sm">Fine-tune your sound with native Rust DSP kernels, 10-band equalizer, spatial 8D reverb, bit-perfect USB DAC support, or switch to Data Saver streaming on mobile networks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Updates Section -->
+  <section class="updates-section" id="updates">
+    <div class="container">
+      <div class="section-header">
+        <p class="caption-uppercase">LATEST UPDATES INCLUDED</p>
+        <h2 class="display-md">Fresh from v1.4.11 &amp; main</h2>
+        <p class="body-md section-subtitle">Every recent feature and audio enhancement is built right into Atomic Music v1.4.11+.</p>
+      </div>
+
+      <div class="updates-grid">
+        <div class="update-card reveal">
+          <span class="update-badge">Audio &amp; Playback</span>
+          <h3 class="title-sm">Smart Crossmix &amp; Manual Skip Fades</h3>
+          <p class="body-sm">Customizable DJ crossfade transitions plus optional smooth fade-out/fade-in when manually skipping tracks, alongside native Audio Lab DSP &amp; 10-band EQ.</p>
+        </div>
+
+        <div class="update-card reveal">
+          <span class="update-badge">Discovery &amp; AI</span>
+          <h3 class="title-sm">Music Flow &amp; Local Taste Engine</h3>
+          <p class="body-sm">Full-screen vertical swipe Music Flow with synced lyrics and an offline, account-free recommendation engine blending Last.fm &amp; YouTube taste signals.</p>
+        </div>
+
+        <div class="update-card reveal">
+          <span class="update-badge">Visuals &amp; Lyrics</span>
+          <h3 class="title-sm">BitChord Lyrics &amp; Share Customizer</h3>
+          <p class="body-sm">Enhanced Share-as-Image lyric card customizer with preview-to-export parity, fixed YouLyPlus/BetterLyrics word-by-word timing, and Liquid Glass navbar controls.</p>
+        </div>
+
+        <div class="update-card reveal">
+          <span class="update-badge">Wrapped &amp; Library</span>
+          <h3 class="title-sm">18-Slide Wrapped &amp; Live Spotify Tab</h3>
+          <p class="body-sm">Redesigned Listening Age &amp; Wrapped story cards, swipeable In-App vs. Spotify library tabs, WebView login fix, Android Auto artwork caching, and auto-cached favorites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="faq" id="faq">
+    <div class="container faq-container">
+      <div class="section-header">
+        <p class="caption-uppercase">QUESTIONS</p>
+        <h2 class="display-md">Straight answers</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="title-sm">Is Atomic Music really free?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="body-sm">Yes. Atomic Music by Dhairya Kumar is 100% free with zero audio ads, zero popups, and zero paywalls.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="title-sm">Where do I download the Atomic Music APK?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="body-sm">Click any "Download APK" button on this page to download the latest Universal Android APK directly — no countdown timers or ad redirects.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="title-sm">Does Atomic Music need an account?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="body-sm">No account is required to search, stream, download offline, or get Local Taste recommendations. Optionally sign in to sync YouTube Music, Spotify playlists, Last.fm, or Discord Rich Presence.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="title-sm">What Android version do I need?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="body-sm">Atomic Music supports Android 8.0 Oreo (API 26) and higher, including Android 14/15/16 Material You dynamic theming, Android Auto, and home screen widgets.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="title-sm">What updates are included in this build?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="body-sm">This build tracks the latest v1.4.11+ main codebase: Smart Crossmix, Audio Lab DSP, Music Flow, Local Taste Engine, 18-slide Wrapped redesign, BitChord word-by-word lyrics, Share-as-Image customizer, and Spotify WebView login fixes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="title-sm">Where does the music come from?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="body-sm">Atomic Music acts as a third-party client streaming public catalog audio from YouTube Music along with optional lyrics and lossless addon providers. It does not host audio files on its own servers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand-row">
+          <img src="assets/icon.png" alt="Atomic Music" class="footer-logo" />
+          <span class="display-font footer-title">Atomic Music</span>
+        </div>
+        <p class="footer-disclaimer">
+          Atomic Music — Created by Dhairya Kumar. A clean, ad-free music streaming client for Android. Atomic Music does not host or hold any of the audio content.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="display-font footer-links-heading">Links</h3>
+        <ul class="footer-links-list">
+          <li><a href="https://github.com/dhairyakumar401-arch/Atomic-Music/releases/latest/download/AtomicMusic.apk" class="js-apk-download" id="footer-apk-link">Download APK (v1.4.11)</a></li>
+          <li><a href="#showcase">App Showcase</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#updates">Latest Updates</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Support / Creator Bubble -->
+  <div class="support-fab" id="support-fab">
+    <div class="support-bubble" id="support-bubble">
+      <div class="pixel-cat" aria-hidden="true">
+        <svg width="42" height="26" viewBox="0 0 42 26" fill="none">
+          <path d="M9 24V12L12 5L17 10H25L30 5L33 12V24" fill="#fffaf0" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="16.5" cy="15" r="1.4" fill="#0a0a0a"/>
+          <circle cx="25.5" cy="15" r="1.4" fill="#0a0a0a"/>
+          <path d="M19.5 17.5L21 19L22.5 17.5" stroke="#ff4d8b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 20C2 17 4 14 7 15" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p id="support-typewriter" class="support-text"></p>
+    </div>
+    <button class="support-avatar" id="support-avatar-btn" aria-label="Toggle Atomic Music tip" title="Atomic Music">
+      <img src="assets/icon.png" alt="Atomic Music" />
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

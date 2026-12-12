@@ -1,0 +1,21 @@
+{
+  "versionCode": 172,
+  "versionName": "1.4.11",
+  "releaseDate": "12 December 2026",
+  "websiteUrl": "https://dhairyakumar401-arch.github.io/Atomic-Music/",
+  "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/latest/download/AtomicMusic.apk",
+  "apkSizeMb": "156.0",
+  "description": "Atomic Music v1.4.11 by Dhairya Kumar",
+  "changelog": [
+    {
+      "title": "What's New",
+      "items": [
+        "Custom Atomic Music neon atom branding & Dhairya Kumar welcome screen",
+        "Smart Crossmix & optional smooth fade transitions on manual skip",
+        "Audio Lab DSP, 10-band equalizer, spatial 8D audio & USB DAC support",
+        "Music Flow vertical discovery & offline Local Taste Engine",
+        "Synced word-by-word lyrics & Share as Image customizer"
+      ]
+    }
+  ]
+}
