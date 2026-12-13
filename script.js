@@ -91,15 +91,15 @@ if (supportAvatarBtn && supportBubble) {
   const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
   if (isLocal) {
     document.querySelectorAll('.js-apk-download').forEach((link) => {
-      link.setAttribute('href', 'downloads/AtomicMusic-v1.4.11.apk');
+      link.setAttribute('href', 'downloads/AtomicMusic-v1.4.12.apk');
       link.setAttribute('download', '');
     });
     document.querySelectorAll('.js-macos-download').forEach((link) => {
-      link.setAttribute('href', 'downloads/AtomicMusic-1.1.0-macos-arm64.dmg');
+      link.setAttribute('href', 'downloads/AtomicMusic-1.1.1-macos-arm64.dmg');
       link.setAttribute('download', '');
     });
     document.querySelectorAll('.js-windows-download').forEach((link) => {
-      link.setAttribute('href', 'downloads/AtomicMusic-1.1.0-windows-amd64-portable.zip');
+      link.setAttribute('href', 'downloads/AtomicMusic-1.1.1-windows-amd64-portable.zip');
       link.setAttribute('download', '');
     });
   }

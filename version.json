@@ -1,18 +1,19 @@
 {
-  "versionCode": 172,
-  "versionName": "1.4.11",
-  "releaseDate": "12 December 2026",
+  "versionCode": 173,
+  "versionName": "1.4.12",
+  "releaseDate": "13 December 2026",
   "websiteUrl": "https://dhairyakumar401-arch.github.io/Atomic-Music/",
-  "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/v1.4.11/AtomicMusic-v1.4.11.apk",
+  "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/v1.4.12/AtomicMusic-v1.4.12.apk",
   "apkSizeMb": "156.0",
-  "desktopVersionName": "1.1.0",
-  "macosDmgUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.0/AtomicMusic-1.1.0-macos-arm64.dmg",
-  "windowsExeUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.0/AtomicMusic-1.1.0-windows-amd64-portable.zip",
-  "description": "Atomic Music v1.4.11 by Dhairya Kumar",
+  "desktopVersionName": "1.1.1",
+  "macosDmgUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-macos-arm64.dmg",
+  "windowsExeUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-windows-amd64-portable.zip",
+  "description": "Atomic Music v1.4.12 by Dhairya Kumar",
   "changelog": [
     {
       "title": "What's New",
       "items": [
+        "1-click In-App Auto-Updater: download & install updates directly inside the app",
         "Custom Atomic Music neon atom branding & Dhairya Kumar welcome screen",
         "Smart Crossmix & optional smooth fade transitions on manual skip",
         "Audio Lab DSP, 10-band equalizer, spatial 8D audio & USB DAC support",
