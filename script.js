@@ -99,7 +99,7 @@ if (supportAvatarBtn && supportBubble) {
       link.setAttribute('download', '');
     });
     document.querySelectorAll('.js-windows-download').forEach((link) => {
-      link.setAttribute('href', 'downloads/AtomicMusic-1.1.0-windows-amd64.exe');
+      link.setAttribute('href', 'downloads/AtomicMusic-1.1.0-windows-amd64-portable.zip');
       link.setAttribute('download', '');
     });
   }
