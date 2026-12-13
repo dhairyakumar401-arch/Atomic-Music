@@ -1,18 +1,19 @@
 {
-  "versionCode": 173,
-  "versionName": "1.4.12",
+  "versionCode": 174,
+  "versionName": "1.4.13",
   "releaseDate": "13 December 2026",
   "websiteUrl": "https://dhairyakumar401-arch.github.io/Atomic-Music/",
-  "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/v1.4.12/AtomicMusic-v1.4.12.apk",
+  "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/v1.4.13/AtomicMusic-v1.4.13.apk",
   "apkSizeMb": "156.0",
   "desktopVersionName": "1.1.1",
   "macosDmgUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-macos-arm64.dmg",
   "windowsExeUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-windows-amd64-portable.zip",
-  "description": "Atomic Music v1.4.12 by Dhairya Kumar",
+  "description": "Atomic Music v1.4.13 by Dhairya Kumar",
   "changelog": [
     {
       "title": "What's New",
       "items": [
+        "Added exclusive Dhairya Kumar Signature Gold app icon & Atomic Classic branding",
         "1-click In-App Auto-Updater: download & install updates directly inside the app",
         "Custom Atomic Music neon atom branding & Dhairya Kumar welcome screen",
         "Smart Crossmix & optional smooth fade transitions on manual skip",

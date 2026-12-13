@@ -91,7 +91,7 @@ if (supportAvatarBtn && supportBubble) {
   const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
   if (isLocal) {
     document.querySelectorAll('.js-apk-download').forEach((link) => {
-      link.setAttribute('href', 'downloads/AtomicMusic-v1.4.12.apk');
+      link.setAttribute('href', 'downloads/AtomicMusic-v1.4.13.apk');
       link.setAttribute('download', '');
     });
     document.querySelectorAll('.js-macos-download').forEach((link) => {
