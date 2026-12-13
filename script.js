@@ -31,7 +31,7 @@ document.querySelectorAll('.btn').forEach((btn) => {
   });
 });
 
-// Scroll-triggered reveal for bento cards and update cards
+// Scroll-triggered reveal for bento, update, and desktop cards
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -66,7 +66,7 @@ document.querySelectorAll('.faq-question').forEach((btn) => {
 const typewriterEl = document.getElementById('support-typewriter');
 const supportBubble = document.getElementById('support-bubble');
 const supportAvatarBtn = document.getElementById('support-avatar-btn');
-const supportMessage = 'Welcome! Atomic Music by Dhairya Kumar is ready — ad-free, synced lyrics & Material You!';
+const supportMessage = 'Welcome! Atomic Music by Dhairya Kumar is ready — Android, macOS & Windows!';
 
 if (typewriterEl) {
   let idx = 0;
@@ -86,12 +86,20 @@ if (supportAvatarBtn && supportBubble) {
   });
 }
 
-// Keep download links & version label synced with version.json (and use local APK on localhost)
+// Keep download links & version labels synced with version.json (and use local files on localhost)
 (async function syncVersionManifest() {
   const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
   if (isLocal) {
     document.querySelectorAll('.js-apk-download').forEach((link) => {
       link.setAttribute('href', 'downloads/AtomicMusic-v1.4.11.apk');
+      link.setAttribute('download', '');
+    });
+    document.querySelectorAll('.js-macos-download').forEach((link) => {
+      link.setAttribute('href', 'downloads/AtomicMusic-1.1.0-macos-arm64.dmg');
+      link.setAttribute('download', '');
+    });
+    document.querySelectorAll('.js-windows-download').forEach((link) => {
+      link.setAttribute('href', 'downloads/AtomicMusic-1.1.0-windows-amd64.exe');
       link.setAttribute('download', '');
     });
   }
@@ -110,10 +118,28 @@ if (supportAvatarBtn && supportBubble) {
         footerLink.textContent = `Download APK (v${data.versionName})`;
       }
     }
-    if (!isLocal && data.apkUrl) {
-      document.querySelectorAll('.js-apk-download').forEach((link) => {
-        link.setAttribute('href', data.apkUrl);
-      });
+    if (data.desktopVersionName) {
+      const deskCaption = document.getElementById('desktop-version-caption');
+      if (deskCaption) {
+        deskCaption.innerHTML = `DESKTOP CLIENT &bull; v${data.desktopVersionName}`;
+      }
+    }
+    if (!isLocal) {
+      if (data.apkUrl) {
+        document.querySelectorAll('.js-apk-download').forEach((link) => {
+          link.setAttribute('href', data.apkUrl);
+        });
+      }
+      if (data.macosDmgUrl) {
+        document.querySelectorAll('.js-macos-download').forEach((link) => {
+          link.setAttribute('href', data.macosDmgUrl);
+        });
+      }
+      if (data.windowsExeUrl) {
+        document.querySelectorAll('.js-windows-download').forEach((link) => {
+          link.setAttribute('href', data.windowsExeUrl);
+        });
+      }
     }
   } catch (_) {
     // Keep static fallback URLs

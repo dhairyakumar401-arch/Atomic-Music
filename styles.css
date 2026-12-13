@@ -574,6 +574,78 @@ nav#sticky-nav.visible {
   margin-bottom: 8px;
 }
 
+/* Desktop Downloads Section */
+.desktop-section {
+  padding: 24px 0 96px;
+}
+
+.desktop-box {
+  background-color: var(--surface-card);
+  border-radius: 40px;
+  padding: 72px 56px;
+}
+
+.desktop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.desktop-card {
+  background-color: var(--canvas);
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.5s ease;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.desktop-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.desktop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0px var(--ink);
+}
+
+.desktop-card-mac {
+  background-color: #f4eeff;
+}
+
+.desktop-card-win {
+  background-color: #e9f4ff;
+}
+
+.desktop-os-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: var(--surface-dark);
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.desktop-card-top h3 {
+  margin-bottom: 10px;
+}
+
+.desktop-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* FAQ Accordion */
 .faq {
   padding: 32px 0 96px;
@@ -822,7 +894,7 @@ header[id] {
   .hero-cta-row .btn {
     width: 100%;
   }
-  .screenshots, .updates-section, .faq {
+  .screenshots, .updates-section, .desktop-section, .faq {
     padding: 64px 0;
   }
   .phone-frame {
@@ -830,11 +902,11 @@ header[id] {
     border-radius: 28px;
     border-width: 6px;
   }
-  .features-box {
+  .features-box, .desktop-box {
     padding: 40px 24px;
     border-radius: 28px;
   }
-  .features-grid, .updates-grid {
+  .features-grid, .updates-grid, .desktop-grid {
     grid-template-columns: 1fr;
   }
   .span-2, .span-3 {
