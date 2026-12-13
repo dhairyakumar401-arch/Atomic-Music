@@ -1,0 +1,19 @@
+{
+  "name": "Atomic Music",
+  "short_name": "Atomic Music",
+  "description": "Free, ad-free music streaming web app by Dhairya Kumar.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0708",
+  "theme_color": "#0A0708",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Atomic Music — Web &amp; iOS Player</title>
+  <meta name="description" content="Atomic Music Web App for iPhone, iPad, and Browser by Dhairya Kumar.">
+  <meta name="theme-color" content="#0A0708">
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Atomic Music">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="icon.png" alt="Atomic Music" class="brand-logo">
+        <div>
+          <span class="brand-name">Atomic Music</span>
+          <span class="brand-sub">by Dhairya Kumar</span>
+        </div>
+      </div>
+      <a href="index.html" class="header-link" title="Back to Website">Website</a>
+    </header>
+
+    <!-- iOS Install Hint Banner (shown on iOS Safari when not standalone) -->
+    <div class="ios-install-banner hidden" id="ios-install-banner">
+      <div class="ios-install-text">
+        <strong>Install on iPhone:</strong> Tap <strong>Share</strong> <span class="share-glyph">⎙</span> then <strong>Add to Home Screen</strong> for the full iOS App experience.
+      </div>
+      <button class="banner-close" id="close-ios-banner" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Main Scrollable Views -->
+    <main class="app-main" id="app-main">
+      <!-- HOME VIEW -->
+      <section class="view active" id="view-home">
+        <div class="welcome-card">
+          <div class="welcome-badge">iOS &amp; Web Player</div>
+          <h1>Feel the Music.<br>Zero Ads.</h1>
+          <p>Stream millions of full tracks with synced lyrics — built by Dhairya Kumar.</p>
+        </div>
+
+        <div class="chip-row" id="mood-chips">
+          <button class="chip active" data-query="trending hindi songs">Trending</button>
+          <button class="chip" data-query="punjabi hits">Punjabi</button>
+          <button class="chip" data-query="arijit singh">Romantic</button>
+          <button class="chip" data-query="yo yo honey singh">Party</button>
+          <button class="chip" data-query="english pop hits">English</button>
+          <button class="chip" data-query="lofi bollywood">Lo-Fi</button>
+        </div>
+
+        <div class="section-head">
+          <h2 id="home-section-title">Trending Now</h2>
+          <span class="section-status" id="home-status"></span>
+        </div>
+
+        <div class="track-list" id="home-tracks"></div>
+      </section>
+
+      <!-- SEARCH VIEW -->
+      <section class="view" id="view-search">
+        <div class="search-bar-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search-input" placeholder="Search songs, artists, albums..." autocomplete="off">
+          <button class="clear-btn hidden" id="search-clear" aria-label="Clear">&times;</button>
+        </div>
+        <div class="section-head">
+          <h2 id="search-heading">Search Atomic Music</h2>
+          <span class="section-status" id="search-status"></span>
+        </div>
+        <div class="track-list" id="search-tracks"></div>
+      </section>
+
+      <!-- LIBRARY VIEW -->
+      <section class="view" id="view-library">
+        <div class="lib-tabs">
+          <button class="lib-tab active" data-lib="favorites">Liked Songs</button>
+          <button class="lib-tab" data-lib="recent">Recently Played</button>
+        </div>
+        <div class="track-list" id="library-tracks"></div>
+      </section>
+    </main>
+
+    <!-- Mini Player -->
+    <div class="mini-player hidden" id="mini-player">
+      <div class="mini-progress" id="mini-progress"></div>
+      <div class="mini-content" id="mini-open-now-playing">
+        <img src="icon.png" alt="" class="mini-art" id="mini-art">
+        <div class="mini-meta">
+          <div class="mini-title" id="mini-title">Not Playing</div>
+          <div class="mini-artist" id="mini-artist">Select a song</div>
+        </div>
+      </div>
+      <div class="mini-actions">
+        <button class="icon-btn" id="mini-like-btn" aria-label="Like">&#9825;</button>
+        <button class="play-fab-sm" id="mini-play-btn" aria-label="Play or Pause">&#9654;</button>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="tab-bar" aria-label="Primary Navigation">
+      <button class="tab-item active" data-view="home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="tab-item" data-view="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="tab-item" data-view="library">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span>Library</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Now Playing Sheet -->
+  <div class="now-playing-sheet" id="now-playing-sheet" aria-hidden="true">
+    <div class="np-backdrop" id="np-backdrop"></div>
+    <div class="np-inner">
+      <div class="np-top">
+        <button class="icon-btn" id="np-close" aria-label="Minimize">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="np-top-label">NOW PLAYING</div>
+        <button class="icon-btn" id="np-lyrics-toggle" aria-label="Lyrics">Lyrics</button>
+      </div>
+
+      <div class="np-stage" id="np-art-stage">
+        <img src="icon.png" alt="Album Art" class="np-art" id="np-art">
+      </div>
+
+      <div class="np-lyrics-stage hidden" id="np-lyrics-stage">
+        <div class="np-lyrics-scroll" id="np-lyrics-content">
+          <p class="lyrics-empty">Loading lyrics...</p>
+        </div>
+      </div>
+
+      <div class="np-info-row">
+        <div class="np-titles">
+          <div class="np-title" id="np-title">Atomic Music</div>
+          <div class="np-artist" id="np-artist">Dhairya Kumar</div>
+        </div>
+        <button class="icon-btn np-like" id="np-like-btn" aria-label="Favorite">&#9825;</button>
+      </div>
+
+      <div class="np-seek">
+        <input type="range" id="seek-slider" min="0" max="100" value="0" step="0.1">
+        <div class="np-times">
+          <span id="time-current">0:00</span>
+          <span id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <div class="np-controls">
+        <button class="icon-btn" id="btn-shuffle" aria-label="Shuffle" title="Shuffle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-prev" aria-label="Previous">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="play-fab-lg" id="btn-play" aria-label="Play or Pause">&#9654;</button>
+        <button class="icon-btn" id="btn-next" aria-label="Next">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-repeat" aria-label="Repeat" title="Repeat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio-player" playsinline preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
