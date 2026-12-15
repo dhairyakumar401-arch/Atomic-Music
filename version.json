@@ -1,25 +1,25 @@
 {
-  "versionCode": 174,
-  "versionName": "1.4.13",
-  "releaseDate": "13 December 2026",
+  "versionCode": 175,
+  "versionName": "1.4.14",
+  "releaseDate": "16 December 2026",
   "websiteUrl": "https://dhairyakumar401-arch.github.io/Atomic-Music/",
-  "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/v1.4.13/AtomicMusic-v1.4.13.apk",
+  "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/v1.4.14/AtomicMusic-v1.4.14.apk",
   "apkSizeMb": "156.0",
   "desktopVersionName": "1.1.1",
   "macosDmgUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-macos-arm64.dmg",
   "windowsExeUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-windows-amd64-portable.zip",
-  "description": "Atomic Music v1.4.13 by Dhairya Kumar",
+  "description": "Atomic Music v1.4.14 by Dhairya Kumar",
   "changelog": [
     {
       "title": "What's New",
       "items": [
-        "Added exclusive Dhairya Kumar Signature Gold app icon & Atomic Classic branding",
-        "1-click In-App Auto-Updater: download & install updates directly inside the app",
-        "Custom Atomic Music neon atom branding & Dhairya Kumar welcome screen",
-        "Smart Crossmix & optional smooth fade transitions on manual skip",
-        "Audio Lab DSP, 10-band equalizer, spatial 8D audio & USB DAC support",
-        "Music Flow vertical discovery & offline Local Taste Engine",
-        "Synced word-by-word lyrics & Share as Image customizer"
+        "Mix (Beta): DJ-style smooth beat & song blending transitions",
+        "Nothing UI Theme: Nothing OLED Dark & Nothing Light themes",
+        "Best Part Button: Jump straight to the chorus / most replayed section",
+        "Free Lyrics Translation via Kilo (no API key needed)",
+        "Custom App Icon from gallery + GTA 6 icon + Dhairya Kumar Signature Gold icon",
+        "Appearance redesign with live previews & EQ Peak Limiter",
+        "1-click In-App Auto-Updater & Atomic Music branding by Dhairya Kumar"
       ]
     }
   ]
