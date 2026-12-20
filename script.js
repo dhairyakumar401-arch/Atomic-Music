@@ -95,11 +95,11 @@ if (supportAvatarBtn && supportBubble) {
       link.setAttribute('download', '');
     });
     document.querySelectorAll('.js-macos-download').forEach((link) => {
-      link.setAttribute('href', 'downloads/AtomicMusic-1.1.1-macos-arm64.dmg');
+      link.setAttribute('href', 'downloads/AtomicMusic-1.1.2-macos-arm64.dmg');
       link.setAttribute('download', '');
     });
     document.querySelectorAll('.js-windows-download').forEach((link) => {
-      link.setAttribute('href', 'downloads/AtomicMusic-1.1.1-windows-amd64-portable.zip');
+      link.setAttribute('href', 'downloads/AtomicMusic-1.1.2-windows-amd64-portable.zip');
       link.setAttribute('download', '');
     });
   }

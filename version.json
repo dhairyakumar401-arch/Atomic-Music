@@ -5,9 +5,9 @@
   "websiteUrl": "https://dhairyakumar401-arch.github.io/Atomic-Music/",
   "apkUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/v1.4.14/AtomicMusic-v1.4.14.apk",
   "apkSizeMb": "156.0",
-  "desktopVersionName": "1.1.1",
-  "macosDmgUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-macos-arm64.dmg",
-  "windowsExeUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.1/AtomicMusic-1.1.1-windows-amd64-portable.zip",
+  "desktopVersionName": "1.1.2",
+  "macosDmgUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.2/AtomicMusic-1.1.2-macos-arm64.dmg",
+  "windowsExeUrl": "https://github.com/dhairyakumar401-arch/Atomic-Music/releases/download/desktop-v1.1.2/AtomicMusic-1.1.2-windows-amd64-portable.zip",
   "description": "Atomic Music v1.4.14 by Dhairya Kumar",
   "changelog": [
     {
