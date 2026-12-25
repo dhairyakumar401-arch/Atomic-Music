@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atomic-music-pwa-v2';
+const CACHE_NAME = 'atomic-music-pwa-v3';
 const APP_SHELL = [
   './app.html',
   './app.css',

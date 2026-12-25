@@ -1,7 +1,10 @@
 (() => {
   'use strict';
 
-  const SAAVN_API = 'https://jiosaavn-api-privatecvc2.vercel.app/search/songs';
+  const SAAVN_APIS = [
+    'https://saavn.sumit.co/api/search/songs',
+    'https://jiosaavn-api-privatecvc2.vercel.app/search/songs'
+  ];
   const AUDIUS_API = 'https://discoveryprovider.audius.co/v1/tracks/search';
   const LRCLIB_GET = 'https://lrclib.net/api/get';
 
@@ -103,26 +106,34 @@
   };
 
   async function searchTracks(query) {
-    try {
-      const res = await fetch(`${SAAVN_API}?query=${encodeURIComponent(query)}&limit=25`);
-      if (res.ok) {
+    for (const base of SAAVN_APIS) {
+      try {
+        const res = await fetch(`${base}?query=${encodeURIComponent(query)}&limit=25`);
+        if (!res.ok) continue;
         const json = await res.json();
         const items = json?.data?.results || [];
         const mapped = items
           .map((item) => {
             const urls = item.downloadUrl || [];
+            const pickUrl = (u) => u?.url || u?.link || '';
             const bestAudio =
-              urls.find((u) => u.quality === '320kbps')?.link ||
-              urls.find((u) => u.quality === '160kbps')?.link ||
-              urls[urls.length - 1]?.link ||
-              '';
+              pickUrl(urls.find((u) => u.quality === '320kbps')) ||
+              pickUrl(urls.find((u) => u.quality === '160kbps')) ||
+              pickUrl(urls[urls.length - 1]);
             const imgs = item.image || [];
-            const bestImg = imgs[imgs.length - 1]?.link || imgs[0]?.link || 'icon.png';
+            const bestImg =
+              pickUrl(imgs[imgs.length - 1]) || pickUrl(imgs[0]) || 'icon.png';
+            const artistStr =
+              item.primaryArtists ||
+              (Array.isArray(item.artists?.primary)
+                ? item.artists.primary.map((a) => a.name).filter(Boolean).join(', ')
+                : '') ||
+              'Unknown Artist';
             if (!bestAudio) return null;
             return {
               id: `saavn_${item.id}`,
               title: decodeEntities(item.name || 'Unknown Track'),
-              artist: decodeEntities(item.primaryArtists || 'Unknown Artist'),
+              artist: decodeEntities(artistStr),
               album: decodeEntities(item.album?.name || ''),
               duration: Number(item.duration || 0),
               artwork: bestImg,
@@ -131,8 +142,8 @@
           })
           .filter(Boolean);
         if (mapped.length > 0) return mapped;
-      }
-    } catch {}
+      } catch {}
+    }
 
     // Fallback: Audius Discovery API
     const res = await fetch(`${AUDIUS_API}?query=${encodeURIComponent(query)}&app_name=AtomicMusic`);
