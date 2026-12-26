@@ -147,6 +147,13 @@ if (supportAvatarBtn && supportBubble) {
 
   // Lightweight live visit & download click analytics
   const ANALYTICS_NS = 'atomic-music-dhairya';
+
+  // Ensure silent autoplay starts immediately on Safari / iOS
+  const heroVideo = document.getElementById('hero-promo-video');
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.play().catch(() => {});
+  }
   const hitMetric = (key) => {
     try {
       fetch(`https://abacus.jasoncameron.dev/hit/${ANALYTICS_NS}/${key}`, {
