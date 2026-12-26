@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const ADMIN_PIN = '1234';
+  const ADMIN_PIN = '0411';
   const ANALYTICS_NS = 'atomic-music-dhairya';
   const REPO = 'dhairyakumar401-arch/Atomic-Music';
   const AUTH_KEY = 'atomic_admin_unlocked';
