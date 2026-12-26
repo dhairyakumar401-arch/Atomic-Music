@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atomic Music — Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- PIN Lock Gate -->
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-brand">
+        <img src="icon.png" alt="Atomic Music" class="lock-logo">
+        <div>
+          <h1>Atomic Music Admin</h1>
+          <p>Dhairya Kumar &bull; Analytics &amp; Downloads</p>
+        </div>
+      </div>
+      <form id="pin-form" class="lock-form">
+        <label for="pin-input">Enter Admin PIN</label>
+        <input type="password" id="pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" required>
+        <p class="pin-error hidden" id="pin-error">Incorrect PIN. Please try again.</p>
+        <button type="submit" class="btn-primary-light">Unlock Dashboard</button>
+      </form>
+      <p class="lock-hint">Default PIN: <code>1234</code> (changeable in <code>admin.js</code>)</p>
+    </div>
+  </div>
+
+  <!-- Main Light Dashboard -->
+  <div class="admin-shell hidden" id="admin-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="icon.png" alt="Atomic Music" class="topbar-logo">
+        <div>
+          <div class="topbar-title">Atomic Music Admin</div>
+          <div class="topbar-sub">Live Visits, Downloads &amp; Activity &bull; By Dhairya Kumar</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="last-sync" id="last-sync">Syncing...</span>
+        <button class="btn-outline-light" id="refresh-btn">Refresh</button>
+        <a href="index.html" class="btn-outline-light">View Site</a>
+        <button class="btn-danger-light" id="lock-btn">Lock</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Website Visits</div>
+          <div class="kpi-value" id="kpi-visits">—</div>
+          <div class="kpi-meta" id="kpi-visits-sub">Site + iOS Web App</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">Total Release Downloads</div>
+          <div class="kpi-value" id="kpi-downloads">—</div>
+          <div class="kpi-meta" id="kpi-downloads-sub">Across all GitHub Releases</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">iOS / Web App Visits</div>
+          <div class="kpi-value" id="kpi-webapp">—</div>
+          <div class="kpi-meta">Direct <code>app.html</code> sessions</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">Live Versions</div>
+          <div class="kpi-value kpi-ver" id="kpi-versions">—</div>
+          <div class="kpi-meta" id="kpi-versions-sub">Android &bull; Desktop</div>
+        </article>
+      </section>
+
+      <!-- Breakdown Row -->
+      <section class="two-col">
+        <article class="panel-card">
+          <div class="panel-head">
+            <h2>Visitor Devices</h2>
+            <span class="badge-soft">Live Counter</span>
+          </div>
+          <div class="bar-list" id="device-bars">
+            <div class="loading-row">Loading device stats...</div>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div class="panel-head">
+            <h2>Download Button Clicks</h2>
+            <span class="badge-soft">Click Activity</span>
+          </div>
+          <div class="bar-list" id="click-bars">
+            <div class="loading-row">Loading click stats...</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- GitHub Releases & Downloads Table -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>GitHub Releases &amp; Exact Download Counts</h2>
+          <span class="badge-soft" id="release-count-badge">Loading...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Release</th>
+                <th>File Name</th>
+                <th>Size</th>
+                <th>Published</th>
+                <th class="num">Downloads</th>
+              </tr>
+            </thead>
+            <tbody id="releases-tbody">
+              <tr><td colspan="5" class="loading-cell">Fetching live GitHub release stats...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Recent Activity Feed -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>Recent Repository &amp; Update Activity</h2>
+          <span class="badge-soft">GitHub Main</span>
+        </div>
+        <ul class="activity-list" id="activity-list">
+          <li class="loading-row">Loading recent activity...</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

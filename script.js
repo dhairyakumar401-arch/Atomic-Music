@@ -144,4 +144,40 @@ if (supportAvatarBtn && supportBubble) {
   } catch (_) {
     // Keep static fallback URLs
   }
+
+  // Lightweight live visit & download click analytics
+  const ANALYTICS_NS = 'atomic-music-dhairya';
+  const hitMetric = (key) => {
+    try {
+      fetch(`https://abacus.jasoncameron.dev/hit/${ANALYTICS_NS}/${key}`, {
+        mode: 'cors',
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  };
+
+  if (!sessionStorage.getItem('atomic_visit_counted')) {
+    sessionStorage.setItem('atomic_visit_counted', '1');
+    hitMetric('site_visits');
+    const ua = navigator.userAgent || '';
+    if (/android/i.test(ua)) hitMetric('visits_android');
+    else if (/iphone|ipad|ipod/i.test(ua)) hitMetric('visits_ios');
+    else if (/windows/i.test(ua)) hitMetric('visits_windows');
+    else if (/macintosh|mac os x/i.test(ua)) hitMetric('visits_mac');
+    else hitMetric('visits_other');
+  }
+
+  document.querySelectorAll('.js-apk-download').forEach((el) => {
+    el.addEventListener('click', () => hitMetric('clicks_apk'));
+  });
+  document.querySelectorAll('.js-macos-download').forEach((el) => {
+    el.addEventListener('click', () => hitMetric('clicks_mac'));
+  });
+  document.querySelectorAll('.js-windows-download').forEach((el) => {
+    el.addEventListener('click', () => hitMetric('clicks_win'));
+  });
+  ['launch-ios-web-btn', 'open-ios-webapp-btn'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => hitMetric('clicks_ios_web'));
+  });
 })();

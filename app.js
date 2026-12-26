@@ -508,6 +508,15 @@
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
+  // Lightweight live Web App visit analytics
+  if (!sessionStorage.getItem('atomic_webapp_counted')) {
+    sessionStorage.setItem('atomic_webapp_counted', '1');
+    fetch('https://abacus.jasoncameron.dev/hit/atomic-music-dhairya/webapp_visits', {
+      mode: 'cors',
+      keepalive: true
+    }).catch(() => {});
+  }
+
   // Initial load
   loadHomeCategory('trending hindi songs', 'Trending Now');
 })();
